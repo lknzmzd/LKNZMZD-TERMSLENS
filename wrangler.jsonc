@@ -1,0 +1,8 @@
+{
+  "name": "lknzmzd-termslens",
+  "compatibility_date": "2026-01-15",
+  "assets": {
+    "directory": "./dist/site",
+    "not_found_handling": "404-page"
+  }
+}
