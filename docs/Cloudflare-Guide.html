@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish TermsLens on Cloudflare · LKNZMZD</title>
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:#234039;font:16px/1.6 system-ui,Arial,sans-serif}
+main{width:min(920px,94%);margin:38px auto 70px}
+header{background:#104c40;color:white;border-radius:20px;padding:38px 44px}
+header span,h2 b{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;color:#d9f6b8}
+h1,h2,h3{line-height:1.16;letter-spacing:-.04em;margin:0}h1{font-size:clamp(34px,5vw,50px);margin:16px 0}
+header p{max-width:660px;color:#dcf4ea;margin-bottom:0}
+header code{color:white;background:#ffffff1a}
+nav{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:center;padding:22px 10px;font-size:14px}
+a{color:#106451;font-weight:600;text-underline-offset:3px}
+section{padding:32px 42px;border-radius:16px;background:white;border:1px solid #dfe7e0;margin:0 0 16px}
+h2{font-size:27px;color:#0c4539;margin-bottom:16px}h2 b{color:#17715c;display:block;margin-bottom:10px}
+h3{font-size:18px;margin:26px 0 8px}p{margin:10px 0 16px}ol,ul{padding-left:22px}li{margin:9px 0;padding-left:4px}
+code,pre{font: .89em/1.6 Consolas,"Courier New",monospace;background:#eff5f0;padding:2px 5px;border-radius:4px;color:#144d3d;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;padding:16px;break-inside:avoid}
+aside{background:#fbf5d8;border-left:3px solid #d5ab45;padding:14px 18px;font-size:15px;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed;margin:14px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 13px;border-bottom:1px solid #e1ebe4;overflow-wrap:anywhere}
+th{background:#e8f4ec;color:#1d584a;font-size:14px}
+th:first-child{width:35%}
+label{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid #e5eee8}
+input{flex:none;margin-top:5px;width:17px;height:17px;accent-color:#147357}
+footer{font-size:13px;color:#526b60;padding:12px 10px}footer a{display:inline-block;margin:4px 12px 4px 0}
+@media(max-width:620px){main{margin:12px auto}section,header{padding:22px 19px}body{font-size:15px}th,td{font-size:13px;padding:9px 6px}h2{font-size:23px}nav{gap:9px 13px}}
+@media print{body{background:white;font-size:10pt}main{width:100%;margin:0}nav{display:none}header,section{padding:13px 10px;background:white;color:#163f34;border:0;margin:0}header span,header p,header code{color:#144537}tr,li,label,aside{break-inside:avoid}h2,h3{break-after:avoid}h1{font-size:28pt}h2{font-size:18pt}table{font-size:10pt}}
+</style></head>
+<body><main>
+<header><span>LKNZMZD &nbsp; / &nbsp; TermsLens 1.1.0</span>
+<h1>Publish TermsLens on Cloudflare</h1>
+<p>Choose one deployment method. Set up <code>termslens.lknzmzd.com</code> after testing the site. This is a proposed address. The package makes no changes to your Cloudflare account or DNS.</p></header>
+<nav><a href="#manual">Upload a ZIP</a><a href="#git">GitHub updates</a><a href="#chrome">Connect Chrome</a><a href="#test">Launch checks</a><a href="#fix">Troubleshooting</a></nav>
+<section>
+<h2>Choose how to publish</h2>
+<p>Use <a href="#manual">Pages Direct Upload</a> for a one-time upload. Choose <a href="#git">Workers Builds</a> for automatic deployments when you push future releases. Only one project should serve the production hostname.</p>
+<table><thead><tr><th>Release file</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>…-Website.html</code></td><td>Open locally to try the reader, DocuMind and Chrome download. The connection stays disabled.</td></tr>
+<tr><td><code>…-Cloudflare.zip</code></td><td>Upload this complete website archive to Pages. It includes the Chrome ZIP, public pages, fonts, scripts and response headers.</td></tr>
+<tr><td><code>…-Source.zip</code></td><td>Extract into a Git repository for automated builds. The Worker serves only <code>dist/site</code>.</td></tr>
+<tr><td><code>…-Chrome.zip</code></td><td>Extract this file for manual installation in desktop Chrome. It is also available on the website.</td></tr>
+</tbody></table>
+<p>The website works independently of the extension. It processes pasted text and TXT files in the browser. The hosting provider receives ordinary page and download requests. No application database, AI key, document API or scheduled job is required.</p>
+</section>
+<section id="manual">
+<h2><b>Option A</b>Upload the website ZIP</h2>
+<ol>
+<li>Sign in to the <a href="https://dash.cloudflare.com/">Cloudflare dashboard</a> and select the account that manages your domain.</li>
+<li>Open <strong>Workers &amp; Pages</strong> and create an application. Follow the link for <strong>Pages</strong>, then select the drag-and-drop upload option.</li>
+<li>Name the project <code>lknzmzd-termslens</code> if available. Upload <code>LKNZMZD-TermsLens-1.1.0-Cloudflare.zip</code> directly and deploy it. The prebuilt archive needs no build command.</li>
+<li>Open the generated <code>pages.dev</code> address. Test the examples, text review, DocuMind, the privacy page and the download before adding the domain.</li>
+<li>In the Pages project, open <strong>Custom domains → Set up a custom domain</strong>. Enter <code>termslens.lknzmzd.com</code>. Follow the prompts and wait for HTTPS to become active. If DNS is hosted elsewhere, associate the hostname in Pages first, then add the CNAME to the exact Pages hostname Cloudflare provides.</li>
+</ol>
+<aside>For new releases, create another deployment in the same project and upload the new site ZIP. A Pages Direct Upload project cannot switch to Git integration in place. Start a new project if you later change methods.</aside>
+</section>
+<section id="git">
+<h2><b>Option B</b>Publish updates from GitHub</h2>
+<p>Extract the source into a dedicated repository such as <code>lknzmzd/LKNZMZD-TERMSLENS</code>. This repository name is a suggestion. Commit the extracted files, including hidden configuration files. Keep <code>package.json</code> and <code>wrangler.jsonc</code> at the project root.</p>
+<ol>
+<li>In <strong>Workers &amp; Pages</strong>, create a Worker and choose Git repository import. Authorize GitHub access for the intended repository only.</li>
+<li>Set the values below and leave dependency installation enabled. Use Cloudflare’s managed Git connection. Keep credentials out of the source and build output.</li>
+</ol>
+<table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
+<tr><td>Worker name</td><td><code>lknzmzd-termslens</code></td></tr>
+<tr><td>Production branch</td><td><code>main</code></td></tr>
+<tr><td>Root directory</td><td>Repository root, or the folder containing the TermsLens package</td></tr>
+<tr><td>Node.js</td><td><code>24</code> via <code>.node-version</code>. If needed, set <code>NODE_VERSION=24</code>.</td></tr>
+<tr><td>Build command</td><td><code>npm run build:web</code></td></tr>
+<tr><td>Deploy command</td><td><code>npx --yes wrangler@4.176.0 deploy</code></td></tr>
+<tr><td>Static assets</td><td><code>./dist/site</code> in <code>wrangler.jsonc</code></td></tr>
+<tr><td>App bindings or secrets</td><td>None</td></tr>
+</tbody></table>
+<ol start="3">
+<li>Deploy. Confirm the build log contains <strong>Cloudflare website ready</strong> and test the generated <code>workers.dev</code> URL.</li>
+<li>In the Worker’s <strong>Settings → Domains &amp; Routes</strong>, choose <strong>Add → Custom Domain</strong>. Enter <code>termslens.lknzmzd.com</code>. The zone must be active in Cloudflare. Cloudflare creates the DNS record and certificate for the Worker.</li>
+<li>Review production-branch triggers. Future pushes to this branch can publish automatically. The included GitHub Actions workflow runs tests and a dry run. Cloudflare performs the deployment.</li>
+</ol>
+<h3>Verify locally before publishing</h3>
+<p>With Node.js 24 installed, run the following in the extracted source directory. Use a full Playwright Chromium installation for the extension check.</p>
+<pre>npm ci
+npx playwright install chromium
+npm run check
+npm run test:chrome
+npx --yes wrangler@4.176.0 deploy --dry-run</pre>
+<p>For a local web preview, run <code>npx --yes wrangler@4.176.0 dev --local</code> after building. Open the local URL it prints. The website-to-extension connection requires the production origin.</p>
+</section>
+<section id="chrome">
+<h2><b>After either deployment</b>Connect Chrome</h2>
+<ol>
+<li>On the website, choose <strong>Get for Chrome → Download Chrome ZIP</strong>. Extract the ZIP into a permanent folder. Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong> and choose <strong>Load unpacked</strong>. Select the folder containing <code>manifest.json</code>.</li>
+<li>For an existing unpacked 1.0 installation, replace the files in the same folder and click <strong>Reload</strong> on the extension card. The storage permission is for temporary connection information.</li>
+<li>Open a policy page and click the TermsLens toolbar icon. In the review tab, choose <strong>Website → Connect shortcuts</strong>. If you are already on the hosted TermsLens site, click the toolbar icon there to reach the website controls.</li>
+<li>Verify the new tab is on <code>https://termslens.lknzmzd.com/</code>. Click <strong>Connect TermsLens</strong> within five minutes. Do not copy or forward the invitation.</li>
+<li>Open <strong>Connected</strong> to use shortcuts. Click <strong>Disconnect</strong> there or choose <strong>Website → Disconnect website</strong> in the extension to revoke access.</li>
+</ol>
+<table><thead><tr><th>Website button</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Review terms</td><td>Opens the local website reader. Paste text or use a TXT file.</td></tr>
+<tr><td>DocuMind</td><td>Checks dates and action cues with the bundled DocuMind engine. No separate login is needed.</td></tr>
+<tr><td>Get for Chrome</td><td>Opens installation instructions and the manual extension download.</td></tr>
+<tr><td>Connect Chrome</td><td>Explains the pairing steps. The extension initiates the invitation.</td></tr>
+<tr><td>Connected</td><td>Opens a blank extension review, sample terms or a DocuMind example. A scan of another website always starts on that page with a toolbar click.</td></tr>
+</tbody></table>
+<p>Only the invited top-level tab is authorized. Authorization expires after eight hours at most. A new invitation replaces the prior grant. Closing the tab, restarting Chrome or reloading the extension ends access. The website cannot request your active tab, a policy scan or your report. Only short-lived codes, fixed actions and status responses are exchanged.</p>
+<h3>Connect the LKNZMZD hub</h3>
+<p>The site footer links to <a href="https://lknzmzd.xyz/">lknzmzd.xyz</a>. After the new hostname works, use <code>docs/hub-entry.json</code> in the source ZIP. Merge its <code>route</code> member into the hub’s <code>routes.json</code> object and append its <code>system</code> object to <code>systems.json</code>. Check for a duplicate ID first. Set the entry to ACTIVE after launch. Do not replace the hub’s existing lists.</p>
+<pre>&lt;a href="https://termslens.lknzmzd.com/"&gt;Open TermsLens&lt;/a&gt;</pre>
+</section>
+<section id="test">
+<h2>Launch checks</h2>
+<p>Use fictional examples for testing. The boxes below are for this open guide only.</p>
+<label><input type="checkbox"><span>Check the HTTPS certificate and the exact hostname. Confirm the home page, <code>/privacy/</code> and <code>/install/</code> load directly.</span></label>
+<label><input type="checkbox"><span>Switch the sample to Returns. Open the full review and verify the highlighted delivery window.</span></label>
+<label><input type="checkbox"><span>Paste “Your plan renews automatically.” and verify its line reference. In DocuMind, try “Cancel by 03/04/2027.” and switch date order.</span></label>
+<label><input type="checkbox"><span>Confirm the response headers include the configured Content Security Policy. In the browser’s Network panel, verify that entering and reviewing text sends no document requests.</span></label>
+<label><input type="checkbox"><span>Download the extension. Compare its SHA-256 with <code>/checksums.txt</code> and your local build. In Windows PowerShell, use <code>Get-FileHash -Algorithm SHA256 .\LKNZMZD-TermsLens-1.1.0-Chrome.zip</code>.</span></label>
+<label><input type="checkbox"><span>Test all three extension launches on the production domain. Disconnect, confirm a new invitation is needed, then test a fresh connection.</span></label>
+<label><input type="checkbox"><span>Confirm other LKNZMZD applications and the existing hub still work.</span></label>
+</section>
+<section id="fix">
+<h2>Troubleshooting and rollback</h2>
+<table><thead><tr><th>Symptom</th><th>Check</th></tr></thead><tbody>
+<tr><td>Blank page or 404</td><td>Upload the website archive with <code>index.html</code> and <code>_headers</code> at its root. With Workers, check <code>dist/site</code> and the build log.</td></tr>
+<tr><td>Connection unavailable</td><td>Use the exact production hostname, the same desktop Chrome profile and the tab the extension opened. Preview URLs cannot pair. Reload the latest extension and create a fresh invitation.</td></tr>
+<tr><td>Domain already in use</td><td>Check its current DNS target and project owner. Preserve existing records until the intended cutover is confirmed.</td></tr>
+<tr><td>Different hostname needed</td><td>Change <code>ORIGIN</code> in <code>src/config.ts</code>. Rebuild both the website and extension. Deploy the site, reload the new Chrome package and update the optional hub links.</td></tr>
+<tr><td>Previous version needed</td><td>In Pages, use Deployments and choose an eligible prior production release. In Workers, roll back to the previous working version under Deployments. Restore the matching extension folder separately and reload it. A site rollback does not change installed extension files.</td></tr>
+</tbody></table>
+<aside>The static site, download, local reader and simulated shortcut flow were tested. A Wrangler dry run succeeded. Live DNS, Cloudflare hosting and the real Chrome connection still require a production check.</aside>
+</section>
+<footer><strong>Official documentation</strong><br>
+<a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Direct Upload</a>
+<a href="https://developers.cloudflare.com/pages/configuration/custom-domains/">Pages domains</a>
+<a href="https://developers.cloudflare.com/workers/ci-cd/builds/configuration/">Workers Builds</a>
+<a href="https://developers.cloudflare.com/workers/static-assets/">Static assets</a>
+<a href="https://developers.cloudflare.com/workers/configuration/routing/custom-domains/">Worker domains</a>
+<a href="https://developers.cloudflare.com/workers/static-assets/headers/">Headers</a>
+<a href="https://developers.cloudflare.com/pages/configuration/rollbacks/">Pages rollback</a>
+<a href="https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/">Workers rollback</a>
+<a href="https://developer.chrome.com/docs/extensions/reference/manifest/externally-connectable">Chrome messaging</a>
+<a href="https://developer.chrome.com/docs/extensions/reference/api/storage">Session storage</a>
+</footer></main></body></html>

@@ -1,0 +1,17 @@
+{
+  "route": {
+    "termslens": "https://termslens.lknzmzd.com/"
+  },
+  "system": {
+    "id": "APP-TERMSLENS",
+    "name": "TermsLens",
+    "layer": "apps",
+    "type": "Consumer tools",
+    "status": "PREVIEW",
+    "url": "https://termslens.lknzmzd.com/",
+    "description": "Review renewal dates, cancellation deadlines and return rules with references to the original policy.",
+    "input": "pasted terms, text files or a selected website passage",
+    "process": "explain, highlight, check with DocuMind",
+    "output": "plain-language notes and a report with sources"
+  }
+}
