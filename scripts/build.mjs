@@ -126,7 +126,8 @@ const siteHtml =
   body +
   '<script src="/site.js"></script></body></html>'
 const siteFiles = {
-  'index.html': siteHtml,
+  'index.html': lknzmzdPublicSeo(siteHtml),
+  'sitemap.xml': "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://termslens.lknzmzd.com/</loc></url>\n</urlset>\n",
   'privacy/index.html': siteHtml.replace('<title>TermsLens · LKNZMZD', '<title>Privacy · TermsLens'),
   'install/index.html': siteHtml.replace('<title>TermsLens · LKNZMZD', '<title>Install · TermsLens'),
   'site.css': siteCss,
@@ -140,7 +141,7 @@ const siteFiles = {
     '<link rel="stylesheet" href="/site.css"></head><body><main class="starter"><h2>Page not found</h2><p>Check the address or go back to <a href="/">TermsLens home</a>.</p></main></body></html>',
   [download.slice(1)]: chromeBytes,
   'checksums.txt': digest + '  ' + download.slice(1) + '\n',
-  'robots.txt': 'User-agent: *\nAllow: /\nDisallow: /downloads/\n',
+  'robots.txt': "User-agent: *\nAllow: /\nDisallow: /downloads/\nSitemap: https://termslens.lknzmzd.com/sitemap.xml\n",
 }
 const packed = {}
 for (const [file, value] of Object.entries(siteFiles)) {
@@ -173,3 +174,13 @@ const preview =
   '\n--></body></html>'
 await writeFile(prefix + 'Website.html', preview)
 console.log('Cloudflare website ready in dist/site. Generated upload ZIP and single-file preview.')
+
+
+// Public homepage metadata; never applied to demo, private, or workspace routes.
+function lknzmzdPublicSeo(html) {
+  const head = html.split(/<\/head>/i)[0];
+  const tags = [["name","author","Ilkin Azimzade"],["name","description","Review policy excerpts alongside plain-language notes. A LKNZMZD project by Ilkin Azimzade."],["property","og:type","website"],["property","og:site_name","LKNZMZD"],["property","og:title","LKNZMZD TermsLens"],["property","og:description","Review policy excerpts alongside plain-language notes. A LKNZMZD project by Ilkin Azimzade."],["property","og:url","https://termslens.lknzmzd.com/"],["name","twitter:card","summary"],["name","twitter:title","LKNZMZD TermsLens"],["name","twitter:description","Review policy excerpts alongside plain-language notes. A LKNZMZD project by Ilkin Azimzade."]];
+  const additions = tags.filter(([key, name]) => !new RegExp('\\b' + key + '\\s*=\\s*["\\\']' + name + '["\\\']', 'i').test(head)).map(([key, name, value]) => '<meta ' + key + '="' + name + '" content="' + value + '">');
+  if (!/\brel\s*=\s*["']canonical["']/i.test(head)) additions.push("<link rel=\"canonical\" href=\"https://termslens.lknzmzd.com/\">");
+  return html.replace(/<\/head>/i, () => additions.join('\n') + '\n</head>');
+}
